@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jana Mohamed | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-pink: #e15b8c;
+      --dark-pink: #c23b6e;
+      --soft-pink: #fff0f5;
+      --light-pink: #fce4ec;
+      --text-dark: #2d2428;
+      --text-muted: #6b5b62;
+      --white: #ffffff;
+      --shadow: 0 10px 30px rgba(225, 91, 140, 0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #fffafb;
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    /* Navbar */
+    nav {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 1rem 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 15px rgba(225, 91, 140, 0.06);
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--primary-pink);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary-pink);
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 4rem 8%;
+      background: linear-gradient(135deg, #fff0f5 0%, #ffffff 60%, #fce4ec 100%);
+    }
+
+    .badge {
+      background: var(--light-pink);
+      color: var(--dark-pink);
+      padding: 0.4rem 1.1rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+      display: inline-block;
+    }
+
+    .profile-img {
+      width: 145px;
+      height: 145px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--primary-pink);
+      box-shadow: 0 8px 25px rgba(225, 91, 140, 0.18);
+      margin-bottom: 1.2rem;
+      background-color: var(--white);
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+      color: var(--text-dark);
+    }
+
+    .hero h1 span {
+      color: var(--primary-pink);
+    }
+
+    .hero p {
+      max-width: 650px;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn {
+      padding: 0.8rem 1.8rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary {
+      background: var(--primary-pink);
+      color: var(--white);
+      box-shadow: 0 6px 20px rgba(225, 91, 140, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--dark-pink);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--primary-pink);
+      border: 2px solid var(--primary-pink);
+    }
+
+    .btn-outline:hover {
+      background: var(--soft-pink);
+      transform: translateY(-2px);
+    }
+
+    /* Sections */
+    section {
+      padding: 5rem 8%;
+      max-width: 1150px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-title h2 {
+      font-size: 2rem;
+      color: var(--text-dark);
+      position: relative;
+      display: inline-block;
+      padding-bottom: 0.5rem;
+    }
+
+    .section-title h2::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 50px;
+      height: 3px;
+      background: var(--primary-pink);
+      border-radius: 2px;
+    }
+
+    /* About & Education Card */
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: var(--white);
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(225, 91, 140, 0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--soft-pink);
+      color: var(--primary-pink);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.6rem;
+      color: var(--text-dark);
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Skills */
+    .skills-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .skill-tag {
+      background: var(--white);
+      border: 1px solid rgba(225, 91, 140, 0.25);
+      color: var(--text-dark);
+      padding: 0.7rem 1.4rem;
+      border-radius: 50px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 4px 12px rgba(225, 91, 140, 0.05);
+      transition: all 0.3s;
+    }
+
+    .skill-tag i {
+      color: var(--primary-pink);
+    }
+
+    .skill-tag:hover {
+      background: var(--primary-pink);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .skill-tag:hover i {
+      color: var(--white);
+    }
+
+    /* Projects */
+    .project-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 2.2rem;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(225, 91, 140, 0.12);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .project-tags {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin: 1rem 0;
+    }
+
+    .project-tags span {
+      background: var(--soft-pink);
+      color: var(--dark-pink);
+      padding: 0.3rem 0.9rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* Certifications */
+    .cert-badge {
+      display: inline-block;
+      background: var(--light-pink);
+      color: var(--dark-pink);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.25rem 0.8rem;
+      border-radius: 20px;
+      margin-bottom: 0.8rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--soft-pink);
+      text-align: center;
+      padding: 3rem 8%;
+      margin-top: 3rem;
+      border-top: 1px solid rgba(225, 91, 140, 0.12);
+    }
+
+    footer h3 {
+      color: var(--text-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    footer p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .social-links a {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--white);
+      color: var(--primary-pink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(225, 91, 140, 0.1);
+      transition: all 0.3s;
+    }
+
+    .social-links a:hover {
+      background: var(--primary-pink);
+      color: var(--white);
+      transform: translateY(-3px);
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2.1rem; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="#" class="logo">Jana.</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <span class="badge">Computer Science & AI Student</span>
+    <img src="profile.jpg" alt="Jana Mohamed" class="profile-img">
+    <h1>Hi, I'm <span>Jana Mohamed</span></h1>
+    <p>
+      First-year Computer Science & Artificial Intelligence student passionate about software development, problem-solving, and building clean, user-friendly web experiences.
+    </p>
+    <div class="hero-buttons">
+      <a href="#projects" class="btn btn-primary"><i class="fas fa-folder-open"></i> View My Work</a>
+      <a href="https://www.linkedin.com/in/jana-mohamed-707258437" target="_blank" class="btn btn-outline"><i class="fab fa-linkedin"></i> LinkedIn Profile</a>
+    </div>
+  </header>
+
+  <!-- About & Education -->
+  <section id="about">
+    <div class="section-title">
+      <h2>About & Education</h2>
+    </div>
+    <div class="about-grid">
+      <div class="card">
+        <div class="card-icon"><i class="fas fa-user-graduate"></i></div>
+        <h3>Education</h3>
+        <p><strong>Bachelor of Computer Science & Artificial Intelligence</strong></p>
+        <p>Innovation University (IU) — Class of 2030 (Enrolled 2026)</p>
+        <p style="margin-top: 0.6rem;">Focusing on foundational programming, digital logic, algorithms, and modern web technologies.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"><i class="fas fa-laptop-code"></i></div>
+        <h3>About Me</h3>
+        <p>
+          I enjoy turning ideas into structured, functional code. Currently strengthening my problem-solving skills in C++ and developing responsive web interfaces using HTML, CSS, and JavaScript.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technical & Soft Skills -->
+  <section id="skills">
+    <div class="section-title">
+      <h2>Skills</h2>
+    </div>
+    <div class="skills-container">
+      <div class="skill-tag"><i class="fas fa-code"></i> C++ Programming</div>
+      <div class="skill-tag"><i class="fab fa-html5"></i> HTML5</div>
+      <div class="skill-tag"><i class="fab fa-css3-alt"></i> CSS3</div>
+      <div class="skill-tag"><i class="fab fa-js"></i> JavaScript</div>
+      <div class="skill-tag"><i class="fab fa-git-alt"></i> Git & GitHub</div>
+      <div class="skill-tag"><i class="fas fa-lightbulb"></i> Problem Solving</div>
+      <div class="skill-tag"><i class="fas fa-users"></i> Teamwork & Communication</div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <div class="section-title">
+      <h2>Projects</h2>
+    </div>
+    <div class="about-grid">
+      <div class="project-card">
+        <div>
+          <div class="card-icon"><i class="fas fa-calendar-check"></i></div>
+          <h3>Smart Study Planner</h3>
+          <p>
+            A console-based academic productivity tool developed in C++ as part of a 3-member university team for the Introduction to Computer Science course. Helps students organize study schedules, track tasks, and manage deadlines efficiently.
+          </p>
+          <div class="project-tags">
+            <span>C++</span>
+            <span>Team Project</span>
+            <span>Problem Solving</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div>
+          <div class="card-icon"><i class="fas fa-globe"></i></div>
+          <h3>Personal Academic Portfolio</h3>
+          <p>
+            A responsive, clean personal portfolio website built from scratch to showcase academic milestones, technical skills, and software engineering projects.
+          </p>
+          <div class="project-tags">
+            <span>HTML5</span>
+            <span>CSS3</span>
+            <span>Responsive Design</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certifications -->
+  <section id="certifications">
+    <div class="section-title">
+      <h2>Certifications</h2>
+    </div>
+    <div class="about-grid">
+      <div class="card">
+        <span class="cert-badge">Verified Certification</span>
+        <h3>Cisco Networking Academy</h3>
+        <p>Completed foundational coursework and certification through Cisco Networking Academy, gaining essential IT and networking fundamentals.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / Footer -->
+  <footer id="contact">
+    <h3>Let's Connect</h3>
+    <p>Feel free to reach out for academic collaborations, projects, or networking.</p>
+    <div class="social-links">
+      <a href="https://www.linkedin.com/in/jana-mohamed-707258437" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      <a href="https://github.com/mjana3232-code" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+    </div>
+    <p style="font-size: 0.8rem; margin-bottom: 0;">© 2026 Jana Mohamed. All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>
