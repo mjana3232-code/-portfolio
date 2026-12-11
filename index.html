@@ -317,6 +317,71 @@
       margin-bottom: 0.8rem;
     }
 
+    .cert-img-wrapper {
+      margin-top: 1.2rem;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid var(--light-pink);
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .cert-img-wrapper:hover {
+      transform: scale(1.02);
+      box-shadow: 0 8px 20px rgba(225, 91, 140, 0.15);
+    }
+
+    .cert-img {
+      width: 100%;
+      max-height: 280px;
+      object-fit: contain;
+      display: block;
+      background-color: var(--soft-pink);
+    }
+
+    .cert-zoom-hint {
+      display: block;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--primary-pink);
+      padding: 0.4rem;
+      background: var(--soft-pink);
+      font-weight: 500;
+    }
+
+    /* Lightbox Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(45, 36, 40, 0.85);
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+    }
+
+    .modal-content {
+      max-width: 90%;
+      max-height: 90vh;
+      border-radius: 12px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      color: var(--white);
+      font-size: 2rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
     /* Footer */
     footer {
       background: var(--soft-pink);
@@ -447,7 +512,7 @@
       <div class="project-card">
         <div>
           <div class="card-icon"><i class="fas fa-calendar-check"></i></div>
-          <h3>Smart Parking</h3>
+          <h3>Smart Study Planner</h3>
           <p>
             A console-based academic productivity tool developed in C++ as part of a 3-member university team for the Introduction to Computer Science course. Helps students organize study schedules, track tasks, and manage deadlines efficiently.
           </p>
@@ -484,11 +549,21 @@
     <div class="about-grid">
       <div class="card">
         <span class="cert-badge">Verified Certification</span>
-        <h3>Cisco Networking Academy</h3>
-        <p>Completed foundational coursework and certification through Cisco Networking Academy, gaining essential IT and networking fundamentals.</p>
+        <h3>Computer Hardware Basics — Cisco Networking Academy</h3>
+        <p>Completed foundational coursework and certification through Cisco Networking Academy, gaining essential IT, computer hardware, and networking fundamentals.</p>
+        <div class="cert-img-wrapper" onclick="openModal()">
+          <img src="certificate.jpg" alt="Cisco Computer Hardware Basics Certificate" class="cert-img">
+          <span class="cert-zoom-hint"><i class="fas fa-search-plus"></i> Click to view full certificate</span>
+        </div>
       </div>
     </div>
   </section>
+
+  <!-- Image Modal -->
+  <div id="certModal" class="modal" onclick="closeModal()">
+    <span class="close-modal">&times;</span>
+    <img class="modal-content" src="certificate.jpg" alt="Full Certificate">
+  </div>
 
   <!-- Contact / Footer -->
   <footer id="contact">
@@ -500,6 +575,15 @@
     </div>
     <p style="font-size: 0.8rem; margin-bottom: 0;">© 2026 Jana Mohamed. All Rights Reserved.</p>
   </footer>
+
+  <script>
+    function openModal() {
+      document.getElementById('certModal').style.display = 'flex';
+    }
+    function closeModal() {
+      document.getElementById('certModal').style.display = 'none';
+    }
+  </script>
 
 </body>
 </html>
