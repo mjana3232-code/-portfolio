@@ -210,6 +210,8 @@
       box-shadow: var(--shadow);
       border: 1px solid rgba(225, 91, 140, 0.1);
       transition: transform 0.3s ease;
+      display: flex;
+      flex-direction: column;
     }
 
     .card:hover {
@@ -289,11 +291,17 @@
       justify-content: space-between;
     }
 
+    .project-meta {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-top: 0.75rem;
+    }
+
     .project-tags {
       display: flex;
       gap: 0.6rem;
       flex-wrap: wrap;
-      margin: 1rem 0;
+      margin: 1rem 0 0;
     }
 
     .project-tags span {
@@ -315,71 +323,96 @@
       padding: 0.25rem 0.8rem;
       border-radius: 20px;
       margin-bottom: 0.8rem;
+      width: fit-content;
     }
 
-    .cert-img-wrapper {
+    .cert-img-wrap {
       margin-top: 1.2rem;
-      border-radius: 12px;
+      border-radius: 14px;
       overflow: hidden;
-      border: 2px solid var(--light-pink);
+      border: 1px solid rgba(225, 91, 140, 0.18);
+      background: var(--soft-pink);
       cursor: pointer;
       position: relative;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .cert-img-wrapper:hover {
-      transform: scale(1.02);
-      box-shadow: 0 8px 20px rgba(225, 91, 140, 0.15);
     }
 
     .cert-img {
       width: 100%;
-      max-height: 280px;
-      object-fit: contain;
+      height: 220px;
+      object-fit: cover;
       display: block;
-      background-color: var(--soft-pink);
+      transition: transform 0.3s ease;
     }
 
-    .cert-zoom-hint {
-      display: block;
-      text-align: center;
+    .cert-img-wrap:hover .cert-img {
+      transform: scale(1.02);
+    }
+
+    .cert-caption {
       font-size: 0.8rem;
-      color: var(--primary-pink);
-      padding: 0.4rem;
-      background: var(--soft-pink);
-      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 0.6rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
     }
 
     /* Lightbox Modal */
-    .modal {
+    .lightbox {
       display: none;
       position: fixed;
+      inset: 0;
+      background: rgba(45, 36, 40, 0.85);
       z-index: 2000;
-      left: 0;
-      top: 0;
-      width: 100%;
-      height: 100%;
-      background-color: rgba(45, 36, 40, 0.85);
       justify-content: center;
       align-items: center;
-      padding: 1.5rem;
+      padding: 2rem;
     }
 
-    .modal-content {
-      max-width: 90%;
-      max-height: 90vh;
-      border-radius: 12px;
-      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+    .lightbox.open {
+      display: flex;
     }
 
-    .close-modal {
+    .lightbox-content {
+      position: relative;
+      max-width: 900px;
+      width: 100%;
+      background: var(--white);
+      border-radius: 16px;
+      padding: 1rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .lightbox-content img {
+      width: 100%;
+      max-height: 78vh;
+      object-fit: contain;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .lightbox-close {
       position: absolute;
-      top: 20px;
-      right: 30px;
+      top: -14px;
+      right: -14px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: var(--primary-pink);
       color: var(--white);
-      font-size: 2rem;
-      font-weight: bold;
+      font-size: 1.2rem;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .lightbox-close:hover {
+      background: var(--dark-pink);
     }
 
     /* Footer */
@@ -406,7 +439,7 @@
       display: flex;
       justify-content: center;
       gap: 1.2rem;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1rem;
     }
 
     .social-links a {
@@ -428,6 +461,21 @@
       background: var(--primary-pink);
       color: var(--white);
       transform: translateY(-3px);
+    }
+
+    .email-link {
+      display: inline-block;
+      color: var(--dark-pink);
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-decoration: none;
+      margin-bottom: 1.5rem;
+      transition: color 0.3s;
+    }
+
+    .email-link:hover {
+      color: var(--primary-pink);
+      text-decoration: underline;
     }
 
     @media (max-width: 768px) {
@@ -456,11 +504,11 @@
     <img src="profile.jpg" alt="Jana Mohamed" class="profile-img">
     <h1>Hi, I'm <span>Jana Mohamed</span></h1>
     <p>
-      First-year Computer Science & Artificial Intelligence student passionate about software development, problem-solving, and building clean, user-friendly web experiences.
+      First-year Computer Science & Artificial Intelligence student passionate about software development, hardware prototyping, problem-solving, and building clean, user-friendly web experiences.
     </p>
     <div class="hero-buttons">
       <a href="#projects" class="btn btn-primary"><i class="fas fa-folder-open"></i> View My Work</a>
-      <a href="https://www.linkedin.com/in/jana-mohamed-707258437" target="_blank" class="btn btn-outline"><i class="fab fa-linkedin"></i> LinkedIn Profile</a>
+      <a href="https://www.linkedin.com/in/jana-mohamed-707258437" target="_blank" rel="noopener noreferrer" class="btn btn-outline"><i class="fab fa-linkedin"></i> LinkedIn Profile</a>
     </div>
   </header>
 
@@ -475,13 +523,13 @@
         <h3>Education</h3>
         <p><strong>Bachelor of Computer Science & Artificial Intelligence</strong></p>
         <p>Innovation University (IU) — Class of 2030 (Enrolled 2026)</p>
-        <p style="margin-top: 0.6rem;">Focusing on foundational programming, digital logic, algorithms, and modern web technologies.</p>
+        <p style="margin-top: 0.6rem;">Focusing on foundational programming, digital logic, computer hardware, algorithms, and modern web technologies.</p>
       </div>
       <div class="card">
         <div class="card-icon"><i class="fas fa-laptop-code"></i></div>
         <h3>About Me</h3>
         <p>
-          I enjoy turning ideas into structured, functional code. Currently strengthening my problem-solving skills in C++ and developing responsive web interfaces using HTML, CSS, and JavaScript.
+          I enjoy turning ideas into structured, functional code and hardware prototypes. Currently strengthening my problem-solving skills in C++ and Arduino while developing responsive web interfaces using HTML, CSS, and JavaScript.
         </p>
       </div>
     </div>
@@ -493,6 +541,7 @@
       <h2>Skills</h2>
     </div>
     <div class="skills-container">
+      <div class="skill-tag"><i class="fas fa-microchip"></i> Arduino & Hardware Basics</div>
       <div class="skill-tag"><i class="fas fa-code"></i> C++ Programming</div>
       <div class="skill-tag"><i class="fab fa-html5"></i> HTML5</div>
       <div class="skill-tag"><i class="fab fa-css3-alt"></i> CSS3</div>
@@ -511,15 +560,20 @@
     <div class="about-grid">
       <div class="project-card">
         <div>
-          <div class="card-icon"><i class="fas fa-calendar-check"></i></div>
-          <h3>Smart Study Planner</h3>
+          <div class="card-icon"><i class="fas fa-car"></i></div>
+          <h3>Smart Parking System</h3>
           <p>
-            A console-based academic productivity tool developed in C++ as part of a 3-member university team for the Introduction to Computer Science course. Helps students organize study schedules, track tasks, and manage deadlines efficiently.
+            An Arduino-based automated garage prototype built for the Introduction to Computer course. It uses 5 IR sensors (1 entry gate + 4 slots), an SG90 servo gate (90°), red/green LEDs for 4 parking bays, and an I2C 16×2 LCD display to show live availability (<code>FREE: X/4</code> or <code>SORRY - FULL</code>).
+          </p>
+          <p class="project-meta">
+            <strong>Team:</strong> Jana Mohamed Ahmed, Engy Amgad Ramzy, Thanaa Hamed Abdelfatah &bull; <strong>Supervisor:</strong> Dr. Eng. Ahmed S. Salama
           </p>
           <div class="project-tags">
-            <span>C++</span>
+            <span>Arduino Uno</span>
+            <span>IR Sensors</span>
+            <span>SG90 Servo</span>
+            <span>I2C LCD</span>
             <span>Team Project</span>
-            <span>Problem Solving</span>
           </div>
         </div>
       </div>
@@ -529,7 +583,7 @@
           <div class="card-icon"><i class="fas fa-globe"></i></div>
           <h3>Personal Academic Portfolio</h3>
           <p>
-            A responsive, clean personal portfolio website built from scratch to showcase academic milestones, technical skills, and software engineering projects.
+            A responsive, clean personal portfolio website built from scratch to showcase academic milestones, technical skills, hardware/software projects, and verified certifications.
           </p>
           <div class="project-tags">
             <span>HTML5</span>
@@ -548,21 +602,39 @@
     </div>
     <div class="about-grid">
       <div class="card">
-        <span class="cert-badge">Verified Certification</span>
-        <h3>Computer Hardware Basics — Cisco Networking Academy</h3>
-        <p>Completed foundational coursework and certification through Cisco Networking Academy, gaining essential IT, computer hardware, and networking fundamentals.</p>
-        <div class="cert-img-wrapper" onclick="openModal()">
+        <span class="cert-badge">Cisco Networking Academy</span>
+        <h3>Computer Hardware Basics</h3>
+        <p>Completed through Innovation University via Cisco Networking Academy (Completion Date: 05 Dec 2026 &bull; Cert ID: <code>d709de27-cbb1-46b6-ade3-a492336a00b1</code>).</p>
+        <div class="cert-img-wrap" onclick="openLightbox('certificate.jpg', 'Cisco Networking Academy - Computer Hardware Basics Certificate')">
           <img src="certificate.jpg" alt="Cisco Computer Hardware Basics Certificate" class="cert-img">
-          <span class="cert-zoom-hint"><i class="fas fa-search-plus"></i> Click to view full certificate</span>
+        </div>
+        <div class="cert-caption">
+          <span>Click image to enlarge</span>
+          <span>05 Dec 2026</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="cert-badge">Innovation University</span>
+        <h3>3rd Course Project Fair Certificate</h3>
+        <p>Certificate of Participation awarded by the Faculty of Computers and Information Technology for presenting a project at the 3rd Course Project Fair (22 December 2026).</p>
+        <div class="cert-img-wrap" onclick="openLightbox('project-fair-certificate.jpg', '3rd Course Project Fair Certificate of Participation')">
+          <img src="project-fair-certificate.jpg" alt="3rd Course Project Fair Certificate" class="cert-img">
+        </div>
+        <div class="cert-caption">
+          <span>Click image to enlarge</span>
+          <span>22 Dec 2026</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Image Modal -->
-  <div id="certModal" class="modal" onclick="closeModal()">
-    <span class="close-modal">&times;</span>
-    <img class="modal-content" src="certificate.jpg" alt="Full Certificate">
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <div class="lightbox-content">
+      <button class="lightbox-close" type="button" aria-label="Close certificate preview" onclick="closeLightbox(event, true)">&times;</button>
+      <img id="lightbox-img" src="" alt="">
+    </div>
   </div>
 
   <!-- Contact / Footer -->
@@ -570,19 +642,35 @@
     <h3>Let's Connect</h3>
     <p>Feel free to reach out for academic collaborations, projects, or networking.</p>
     <div class="social-links">
-      <a href="https://www.linkedin.com/in/jana-mohamed-707258437" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-      <a href="https://github.com/mjana3232-code" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+      <a href="https://www.linkedin.com/in/jana-mohamed-707258437" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      <a href="https://github.com/mjana3232-code" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="fab fa-github"></i></a>
+      <a href="mailto:26030123@iu.edu.eg" title="Email"><i class="fas fa-envelope"></i></a>
     </div>
+    <a href="mailto:26030123@iu.edu.eg" class="email-link">26030123@iu.edu.eg</a>
     <p style="font-size: 0.8rem; margin-bottom: 0;">© 2026 Jana Mohamed. All Rights Reserved.</p>
   </footer>
 
   <script>
-    function openModal() {
-      document.getElementById('certModal').style.display = 'flex';
+    function openLightbox(src, alt) {
+      const lightbox = document.getElementById('lightbox');
+      const img = document.getElementById('lightbox-img');
+      img.src = src;
+      img.alt = alt;
+      lightbox.classList.add('open');
     }
-    function closeModal() {
-      document.getElementById('certModal').style.display = 'none';
+
+    function closeLightbox(event, force = false) {
+      const lightbox = document.getElementById('lightbox');
+      if (force || event.target === lightbox) {
+        lightbox.classList.remove('open');
+      }
     }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        document.getElementById('lightbox').classList.remove('open');
+      }
+    });
   </script>
 
 </body>
